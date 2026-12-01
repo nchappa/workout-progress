@@ -257,40 +257,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .coach-note{margin:8px 16px 0;padding:12px 14px;background:var(--accent-dim);border:1px solid var(--accent);border-radius:var(--radius-sm);font-size:12px;color:var(--text);line-height:1.5;display:flex;gap:10px;}
 .coach-note b{color:var(--accent);}
 .coach-icon{font-size:18px;flex-shrink:0;}
-
-/* PROFILES (v22) */
-.home-header{position:relative;}
-.prof-chip{position:absolute;top:20px;right:20px;padding:6px 11px;border-radius:20px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;}
-.prof-chip:active{opacity:0.7;}
-.picker-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:14px;}
-.picker-t{font-size:30px;font-weight:800;letter-spacing:-0.8px;margin-bottom:4px;}
-.picker-s{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
-.picker-btn{padding:20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border2);color:var(--text);font-family:var(--font);font-size:18px;font-weight:800;text-align:left;cursor:pointer;display:flex;align-items:center;gap:14px;}
-.picker-btn:active{transform:scale(0.98);border-color:var(--accent);}
-.picker-btn small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px;}
-
-/* DIET (Mini) */
-.diet-chips{display:flex;gap:8px;margin:0 16px 14px;flex-wrap:wrap;}
-.diet-chip{flex:1;min-width:calc(50% - 4px);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;}
-.diet-chip-n{font-size:18px;font-weight:800;color:var(--accent);}
-.diet-chip-l{font-size:10px;color:var(--muted);margin-top:1px;}
-.meal-card{margin:0 16px 10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-.meal-hdr{padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
-.meal-name{font-size:15px;font-weight:800;flex:1;}
-.meal-macro{font-size:11px;font-weight:700;color:var(--accent);}
-.meal-row{padding:9px 14px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);font-size:13px;line-height:1.35;}
-.meal-row:last-child{border-bottom:none;}
-.meal-row span:last-child{color:var(--muted);font-weight:700;text-align:right;flex-shrink:0;}
-.tip-list{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:4px 14px;}
-.tip-list div{padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.45;color:var(--text);}
-.tip-list div:last-child{border-bottom:none;}
-.chk-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.chk-lbl{font-size:12px;color:var(--muted);font-weight:700;width:86px;flex-shrink:0;}
-.seg{display:flex;gap:6px;flex:1;}
-.seg-btn{flex:1;padding:9px 0;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;}
-.seg-btn.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
-.ci-row{padding:8px 0;border-top:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;gap:8px;}
-.ci-row span:first-child{color:var(--muted);font-weight:700;}
 </style>
 </head>
 <body>
@@ -305,8 +271,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
   <div class="scroll-area">
     <div class="home-header">
       <div class="greeting" id="greeting">Good morning,</div>
-      <div class="home-title" id="home-title">Let's lift, <em>Ravi.</em></div>
-      <button class="prof-chip" onclick="switchProfile()">⇄ Switch</button>
+      <div class="home-title">Let's lift, <em>Ravi.</em></div>
     </div>
     <div class="phase-banner">
       <div class="phase-icon">🎯</div>
@@ -425,36 +390,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
   </div>
 </div>
 
-<!-- PROFILE PICKER (first launch on a new phone) -->
-<div class="screen" id="screen-picker">
-  <div class="safe-top"></div>
-  <div class="picker-wrap">
-    <div class="picker-t">Who's training? 💪</div>
-    <div class="picker-s">Pick once — this phone remembers it. Each person's log is saved separately.</div>
-    <button class="picker-btn" onclick="chooseProfile('mini')"><span style="font-size:28px">🌸</span><span>Mini<small>Beginner home plan + diet</small></span></button>
-    <button class="picker-btn" onclick="chooseProfile('ravi')"><span style="font-size:28px">🔥</span><span>Ravi<small>Cut phase · Smith + cables</small></span></button>
-  </div>
-</div>
-
-<!-- DIET (Mini) -->
-<div class="screen" id="screen-diet">
-  <div class="safe-top"></div>
-  <div class="status-row">
-    <span class="status-time" id="clk4">9:41</span>
-    <span class="status-icons">📶 🔋</span>
-  </div>
-  <div class="scroll-area" id="diet-body"></div>
-</div>
-
 <!-- NAV -->
 <div class="nav-bar">
   <div class="nav-item active" id="nav-home" onclick="switchNav('home')">
     <div class="nav-icon">🏠</div>
     <div class="nav-label">Home</div>
-  </div>
-  <div class="nav-item" id="nav-diet" onclick="switchNav('diet')" style="display:none;">
-    <div class="nav-icon">🥗</div>
-    <div class="nav-label">Diet</div>
   </div>
   <div class="nav-item" id="nav-progress" onclick="switchNav('progress')">
     <div class="nav-icon">📈</div>
@@ -502,37 +442,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 
 <script>
 // ═══════════════════════════════════════════════
-// PROFILES (v22) — one file, two athletes. Each phone remembers its profile.
-// Ravi keeps his original keys (ravi_gymlog_v3 / ravi_bw_v3) — untouched.
-// Mini gets her own keys. If Ravi's log already exists on a device, that device
-// auto-selects Ravi, so his phone opens exactly as before.
-// ═══════════════════════════════════════════════
-const PROFILE_KEY = 'lifts_profile';
-const PROFILES = {
-  ravi: { name:'Ravi', logKey:'ravi_gymlog_v3', bwKey:'ravi_bw_v3', dailyKey:null },
-  mini: { name:'Mini', logKey:'mini_gymlog_v1', bwKey:'mini_bw_v1', dailyKey:'mini_daily_v1' }
-};
-let ACTIVE_PROFILE = null;
-try { ACTIVE_PROFILE = localStorage.getItem(PROFILE_KEY); } catch(e){}
-if(!PROFILES[ACTIVE_PROFILE]){
-  ACTIVE_PROFILE = null;
-  try {
-    const raviLog = JSON.parse(localStorage.getItem('ravi_gymlog_v3') || localStorage.getItem('ravi_gymlog') || '[]');
-    if(raviLog.length){ ACTIVE_PROFILE = 'ravi'; localStorage.setItem(PROFILE_KEY,'ravi'); }
-  } catch(e){}
-}
-const IS_MINI = ACTIVE_PROFILE === 'mini';
-const PROF = PROFILES[ACTIVE_PROFILE || 'ravi'];
-function chooseProfile(p){
-  try { localStorage.setItem(PROFILE_KEY, p); } catch(e){}
-  location.reload();
-}
-function switchProfile(){
-  const other = IS_MINI ? 'ravi' : 'mini';
-  if(confirm(`Switch this phone to ${PROFILES[other].name}'s plan? Nothing is deleted — both logs stay saved separately.`)) chooseProfile(other);
-}
-
-// ═══════════════════════════════════════════════
 // CUT PHASE (Mesocycle 02) · Wk 1 = calibration deload · re-anchored Jul 13, 2026
 // SPLIT: Upper-Push / Lower-Quad / Pull / Upper-Pull-Arm / Lower-Posterior
 // PHILOSOPHY (fat-loss cut — RETAIN muscle in a deficit):
@@ -543,356 +452,172 @@ function switchProfile(){
 //   - Deloads set explicitly (FORCE_DELOAD_WEEKS); calories to maintenance those weeks
 //   - DBs cap 50lb, 5lb jumps only; bench decline ~10-15deg; calves on Smith (total load)
 // ═══════════════════════════════════════════════
-// RACE PREP Wk 4 (Nov 2–6, 2026): full programme restored after the neck week.
-// Upper body progresses normally. Legs 3 sets, loads held. Calf raises OUT until after
-// the race (running now loads the calves; lower-calf stiffness reported) → BW eccentric
-// calf prehab instead. Shrugs stay parked until after Nov 14. Run/walk Mon + Thu.
-const P_RAVI = [
-  // =============== MONDAY · UPPER (Push focus) ===============
+const P = [
+  // =============== MONDAY ===============
   {
     id:'upper_push', day:'Monday', name:'Upper (Push focus)', emoji:'🔥',
     color:'var(--upper)', bg:'var(--upperA)',
     targets:['Chest','Shoulders','Triceps','Core'],
-    coach:'RACE PREP · Wk 4 (Nov 2–6) — full program back now the neck is pain-free. Upper body progresses as normal: Rear Delt 35, Pushdown 115, OH Extension 95. Bench and OHP hold. Run/walk after the session: 30 min, HR under 155. Last full week before race-week taper. Target 55-65 min.',
+    coach:'60-MIN PLAN · Upper Push (~57 min). Order: Bench, OHP, Decline, then three supersets. Rest 2-2.5 min on Bench and OHP, 90 s on Decline, 60-75 s after each superset pair. This is the tightest day: if you are past 60 min, Decline drops to 2 sets. Incline walk after, separate from the hour.',
     groups:[
       { label:'A · Primary Compounds (straight sets)', ex:[
         { id:'A1', name:'Smith Machine Bench Press', sets:4, reps:'5–6', weight:62.5, rpe:8, compound:true,
-          note:'HOLD 62.5 — 6/6/6/5 last Monday, one rep short of a clean 4x6. Get all four sets to 6, then 65.', tip:'⚡ Heaviest lift of the day. Pause 1 sec at chest. Drive feet hard.' },
-        { id:'A2', name:'Smith Machine OHP', sets:4, reps:'5–6', weight:45, rpe:8, compound:true,
-          note:'BACK at 45 after the neck week. Last time 47.5 held for two sets of 5, then you dropped to 45. Own a clean 4x6 at 45 first. Neutral neck — stop if anything twinges.', tip:'⚡ No leg drive. Smooth bar path. Full lockout.' },
+          note:'62.5 — you hit a clean 4x6 two weeks running before the race. Hit 4x6 again and it moves to 65. Rest 2-2.5 min.', tip:'⚡ Heaviest lift of the day. Pause 1 sec at chest. Drive feet hard.' },
+        { id:'A2', name:'Smith Machine OHP', sets:3, reps:'5–6', weight:45, rpe:8, compound:true,
+          note:'45 — 3 sets now (was 4) to fit the hour. You hit 4x6 here last time. Own 3x6, then 47.5. Rest 2 min.', tip:'⚡ No leg drive. Smooth bar path. Full lockout.' },
       ]},
-      { label:'B · Chest Hypertrophy', ex:[
+      { label:'B · Lower Chest', ex:[
         { id:'B1', name:'Decline Dumbbell Press', sets:3, reps:'10–12', weight:50, rpe:8, compound:false,
-          note:'HOLD 50 (DB cap) — 3x10, up from 3x9. Chase 3x12. At the cap, reps are the progression.', tip:'MUSCLES YOU SHOULD FEEL: Lower/sternal pec (bottom of the chest). FORM: 10–15° decline, DBs start at lower-chest level, press up and slightly together, control the stretch at the bottom. Shoulder blades pinned. No bouncing off the chest.' },
+          note:'50 — 3x11 last time. Chase 3x12, then 55. First thing to cut (to 2 sets) if Monday runs over 60 min. Rest 90 s.', tip:'MUSCLES YOU SHOULD FEEL: Lower/sternal pec (bottom of the chest). FORM: 10–15° decline, DBs start at lower-chest level, press up and slightly together, control the stretch at the bottom. Shoulder blades pinned. No bouncing off the chest.' },
       ]},
       { label:'C · Superset 1 · Lower chest + rear delt', ex:[
         { id:'C1', name:'High-to-Low Cable Crossover', sets:3, reps:'12–15', weight:80, rpe:8, ss:'SS1',
-          note:'LOCKED at 80 — you ran 80 for 3x10 (prescribed 72.5). That is below the 12-15 range, so chase 3x12 at 80 before anything moves.', tip:'MUSCLES YOU SHOULD FEEL: Lower/inner pec. FORM: cables set HIGH, slight forward lean, arms sweep down and together to hip level, 1 sec squeeze, slow return. Soft elbow bend held constant — it is a fly, not a press.' },
+          note:'Superset with Rear Delt Fly. 80 — you ran it there for 3x13. Chase 3x15, then 82.5. Rest 60-75 s after the pair.', tip:'MUSCLES YOU SHOULD FEEL: Lower/inner pec. FORM: cables set HIGH, slight forward lean, arms sweep down and together to hip level, 1 sec squeeze, slow return. Soft elbow bend held constant — it is a fly, not a press.' },
         { id:'C2', name:'Cable Rear Delt Fly (cross)', sets:3, reps:'12–15', weight:35, rpe:7, ss:'SS1',
-          note:'UP to 35 — clean 3x15 at 30. Chase 3x12-15. No shrug at the end of the rep.', tip:'Lead with the pinky, squeeze shoulder blades together. Slow eccentric.' },
+          note:'Superset with Crossover. 35 — you ran it there for 3x10, below the range. Build to 3x12-15 before it moves.', tip:'Lead with the pinky, squeeze shoulder blades together. Slow eccentric.' },
       ]},
-      { label:'D · Shoulders (straight sets — full rest, protect the delt)', ex:[
-        { id:'D1', name:'DB Lateral Raise + Lengthened Partials', sets:4, reps:'12+partials', weight:30, rpe:9,
-          note:'HOLD 30, partials back in — 4x12+partials at RPE 9. Chase 15 full reps before the partials. If the upper traps or neck take over, stop the partials and finish with full reps only.', tip:'MUSCLES YOU SHOULD FEEL: Side delt (shoulder cap = width). FORM: full reps first (lead with elbows, slight lean, slow lower), then partials from the stretched bottom to failure. If you feel a PINCH at the top (not muscle burn), cap the raise at shoulder height and drop to 15.' },
+      { label:'D · Superset 2 · Triceps', ex:[
+        { id:'D1', name:'Cable Tricep Pushdown', sets:3, reps:'8–10', weight:115, rpe:8, ss:'SS2',
+          note:'Superset with OH Extension. 115 — at 120 you got 3x6, below the range. Clean 3x10 here, then 120.', tip:'Elbows pinned. Full lockout. No body english.' },
+        { id:'D2', name:'Overhead Tricep Extension (cable)', sets:3, reps:'10–12', weight:100, rpe:7, ss:'SS2',
+          note:'Superset with Pushdown. 100 — you ran it there for 3x8, below the range. Build to 3x10-12 before it moves.', tip:'Stretch deep at the bottom, elbows tight. The long head loves the overhead stretch.' },
       ]},
-      { label:'E · Superset 2 · Triceps density (both triceps — zero shoulder involvement)', ex:[
-        { id:'E1', name:'Cable Tricep Pushdown', sets:3, reps:'8–10', weight:115, rpe:8, ss:'SS2',
-          note:'UP to 115 — you ran 110 for a clean 3x10, the top of the range. Chase 3x8-10 at 115.', tip:'Elbows pinned. Full lockout. No body english.' },
-        { id:'E2', name:'Overhead Tricep Extension (cable)', sets:3, reps:'10–12', weight:95, rpe:7, ss:'SS2',
-          note:'UP to 95 — clean 3x12 at 90. Chase 3x10-12. Keep the head still, no forward jut.', tip:'Stretch deep at the bottom, elbows tight. The long head loves the overhead stretch.' },
-      ]},
-      { label:'F · Core', ex:[
-        { id:'F1', name:'Lying Crunch (tempo + hands behind head)', sets:3, reps:'12–15', weight:25, rpe:8,
-          note:'LOCKED at 25 — you ran 25 for 3x12 (prescribed 20). Chase 3x15 at 25. Do not pull on the head.', tip:'MUSCLES YOU SHOULD FEEL: Upper rectus abdominis (top of the 6-pack). FORM: knees bent, feet flat, crunch ribs DOWN toward hips (do not pull the head). Lower back stays down. Elbows behind the ears — if you feel the neck, they are too far forward.' },
+      { label:'E · Superset 3 · Side delts + core (laterals only pair with Pallof)', ex:[
+        { id:'E1', name:'DB Lateral Raise + Lengthened Partials', sets:3, reps:'12+partials', weight:30, rpe:9, ss:'SS3',
+          note:'Superset with Pallof. 30 — 12 full reps, then 4-6 bottom-range partials. 3 sets now. If the 30s are taken, 25 for 15+ reps plus partials.', tip:'MUSCLES YOU SHOULD FEEL: Side delt (shoulder cap = width). FORM: full reps first (lead with elbows, slight lean, slow lower), then partials from the stretched bottom to failure. If you feel a PINCH at the top (not muscle burn), cap the raise at shoulder height and drop to 15.' },
+        { id:'E2', name:'Pallof Press', sets:3, reps:'12/side', weight:80, rpe:7, ss:'SS3',
+          note:'Superset with Laterals. 80, 12 per side. Anti-rotation core with no shoulder load, so the delts still rest.', tip:'MUSCLES YOU SHOULD FEEL: Obliques + transverse abdominis. FORM: press straight out, hold 2s, fight the rotation, return slow.' },
       ]},
     ],
-    cardio:'RUN/WALK — 30 min after lifting (or later in the day). Easy: 2 min run / 1 min walk, HR under 155, you can talk the whole time. If the lower calf is SORE (not just stiff), walk it instead.'
+    cardio:'Incline walk AFTER lifting (not part of the 60): 20 min this week, 25 next, 30 from Dec 14. 10-12% incline, 3.0-3.3 mph, a pace where you can talk in full sentences.'
   },
 
-  // =============== TUESDAY · LOWER (Quad focus) ===============
+  // =============== TUESDAY ===============
   {
     id:'lower_quad', day:'Tuesday', name:'Lower (Quad focus)', emoji:'🦵',
     color:'var(--lower)', bg:'var(--lowerA)',
-    targets:['Quads','Glutes','Calves'],
-    coach:'RACE PREP · Wk 4 — legs cut to 3 sets and loads hold. Calf raises are OUT until after the race: running is your calf work now, and the lower-calf stiffness says they have enough. Bodyweight eccentric calf raises replace them as prehab. Target 35-45 min.',
+    targets:['Quads','Glutes','Calves','Core'],
+    coach:'60-MIN PLAN · Lower Quad. Expect ~70 min at your usual leg-day pace (you chose to keep the full session). Legs are off race hold and progress again. Walking lunges are back, paired with the crunch. Warm-up: 2x12 slow eccentric calf raises (ankle prep) plus a few light squat sets. If you need to cut short, drop Pull Through first, then Goblet to 2 sets.',
     groups:[
       { label:'A · Primary Compounds (straight sets)', ex:[
-        { id:'A1', name:'Smith Machine Back Squat', sets:3, reps:'6–8', weight:45, rpe:8, compound:true,
-          note:'HOLD 45, 3 sets — clean 4x8 last week. RACE PREP: legs hold load until after Nov 14. This one goes up first after the race.', tip:'⚡ Hip crease below knee. Brace hard. Drive through midfoot.' },
+        { id:'A1', name:'Smith Machine Back Squat', sets:4, reps:'6–8', weight:45, rpe:8, compound:true,
+          note:'45 FULL DEPTH — clean 4x8 before the race. Own 4x8 again and it moves to 50. Rest 2-2.5 min.', tip:'⚡ Hip crease below knee. Brace hard. Drive through midfoot.' },
         { id:'A2', name:'Bulgarian Split Squat', sets:3, reps:'10–12', weight:30, rpe:8, compound:true,
-          note:'HOLD 30, 3 sets — clean 4x12 at the top of the range. Earned 35 for after Nov 14.', tip:'Front foot far out. Knee tracks over midfoot. Slow descent, drive through the front heel.' },
+          note:'30 — clean 4x12 before the race. 3 sets now. Clean 3x12, then 35 (form-gated: knee tracks over the toes, torso tall). Rest 90 s.', tip:'Front foot far out. Knee tracks over midfoot. Slow descent, drive through the front heel.' },
       ]},
-      { label:'B · Glutes', ex:[
-        { id:'B1', name:'Cable Pull Through', sets:3, reps:'12–15', weight:140, rpe:7,
-          note:'LOCKED at 140 — you ran 140 for 12/12 after a 15 at 130. Chase 3x15 at 140. Hips drive forward, not the lower back.', tip:'Drive HIPS forward, not just standing up. Hard glute squeeze at lockout.' },
+      { label:'B · Superset 1 · Quad + calf', ex:[
+        { id:'B1', name:'Goblet Squat (3 sec eccentric)', sets:3, reps:'12–15', weight:50, rpe:8, ss:'SS1',
+          note:'Superset with Standing Calf. 50 at the DB cap: the full 3-second lower is the progression. Chase 3x15. Drops to 2 sets if Tuesday runs over 60 min.', tip:'MUSCLES YOU SHOULD FEEL: Quads + glutes. FORM: DB held at the chest, elbows inside the knees, 3 full seconds down, 1 s pause at the bottom, drive up through midfoot. Torso stays upright.' },
+        { id:'B2', name:'Standing Calf Raise (Smith)', sets:4, reps:'12–15', weight:150, rpe:8, ss:'SS1',
+          note:'Superset with Goblet. 150 TOTAL on the bar — clean 4x15 before the race. Own 4x15 again, then 155.', tip:'MUSCLES YOU SHOULD FEEL: Gastrocnemius (diamond calf). FORM: balls of feet on a block, heels hang, 1s squeeze top, 2s stretch bottom. Legs straight for the gastroc.' },
       ]},
-      { label:'C · Calf Prehab (not training)', ex:[
-        { id:'C1', name:'Eccentric Calf Raise (bodyweight)', sets:2, reps:'12', weight:0, rpe:6,
-          note:'Replaces the Smith calf raise until after the race. Then a bent-knee calf stretch, 2x30s per side. If the lower calf / Achilles is PAINFUL rather than stiff, skip this and tell me.', tip:'Rise on both feet, lower on ONE foot over 3 seconds. Slow is the point. No bouncing at the bottom.' },
+      { label:'C · Superset 2 · Lunges + core', ex:[
+        { id:'C1', name:'DB Walking Lunges', sets:3, reps:'10–12/leg', weight:30, rpe:8, ss:'SS2',
+          note:'BACK IN. Superset with the crunch. 30lb DBs, the weight you held a clean 4x12 with. Chase 3x12/leg, then test 35 (35 shortened your stride before, so form decides).', tip:'MUSCLES YOU SHOULD FEEL: Quad + glute of the front leg. FORM: long stride, front knee tracks over the toes (not caving in), torso upright, push through the front heel. If the stride shortens or you wobble, the weight is too heavy.' },
+        { id:'C2', name:'Weighted Lying Crunch (tempo)', sets:3, reps:'15–20', weight:25, rpe:8, ss:'SS2',
+          note:'Superset with Lunges. 25lb plate held on the chest, NOT hands behind the head (neck). You did 3x20 at 25 before the race, so it moves to 30 next week.', tip:'MUSCLES YOU SHOULD FEEL: Upper abs. FORM: plate held flat on the chest with both hands (NOT hands behind the head, which strains the neck), chin slightly tucked, curl the ribs toward the hips: 3 s up, 1 s squeeze, 3 s down. Lower back stays down.' },
+      ]},
+      { label:'D · Glutes', ex:[
+        { id:'D1', name:'Cable Pull Through', sets:3, reps:'12–15', weight:140, rpe:7,
+          note:'140 — you ran it there for 3x12. Chase 3x15, then 145. Drive the hips forward, squeeze at the top. Rest 60-75 s.', tip:'Drive HIPS forward, not just standing up. Hard glute squeeze at lockout.' },
       ]},
     ],
-    cardio:'10–15 min easy walk only. No run today — legs just trained.'
+    cardio:'Incline walk after lifting: keep it easy on leg days, same 20-30 min build. 10-12% incline, conversational pace.'
   },
 
-  // =============== WEDNESDAY · PULL ===============
+  // =============== WEDNESDAY ===============
   {
     id:'pull', day:'Wednesday', name:'Pull', emoji:'💪',
     color:'var(--pull)', bg:'var(--pullA)',
-    targets:['Back','Biceps','Rear Delts','Core'],
-    coach:'RACE PREP · Wk 4 — Pull-ups back, conservative at 4x4 for the first week after the neck. Shrugs stay parked until after the race: loaded traps pull on the neck, and they do nothing for Nov 14. Pendlay locked at 75. Target 50-60 min.',
+    targets:['Back','Biceps','Rear Delts','Traps'],
+    coach:'60-MIN PLAN · Pull (~51 min). Pull-ups now live only on Wednesday, 4 sets. Shrugs are back after the neck break: stop on any neck pain. Rest 2 min on Pull-ups and Pendlay, 90 s on Lat PD and Shrugs, 60-75 s after the superset pair.',
     groups:[
       { label:'A · Primary Compounds (straight sets)', ex:[
-        { id:'A1', name:'Pull-ups', sets:4, reps:'4–5', weight:0, rpe:7, compound:true,
-          note:'BACK after the neck week, conservative. You were at 4x6 before. 4 clean reps per set, 5 if it feels easy. Stop if the neck reacts. Back to 6-7 after the race.', tip:'MUSCLES YOU SHOULD FEEL: Lats (width) + mid-back + biceps. FORM: dead-hang start, drive elbows down to the ribs, chest to bar, control the lower (2-3s). No kipping. Stop 1 rep short of failure — protect the joints on a cut.' },
+        { id:'A1', name:'Pull-ups', sets:4, reps:'5–7', weight:0, rpe:8, compound:true,
+          note:'The only pull-up day now. Chase 4x7 (4x6 in October, 4x4 the week before the race). Keep ~1 rep in the tank. Rest 2 min.', tip:'MUSCLES YOU SHOULD FEEL: Lats (width) + mid-back + biceps. FORM: dead-hang start, drive elbows down to the ribs, chest to bar, control the lower (2-3s). No kipping. Stop 1 rep short of failure — protect the joints on a cut.' },
         { id:'A2', name:'Pendlay Row (Smith)', sets:4, reps:'6–8', weight:75, rpe:8, compound:true,
-          note:'LOCKED at 75 — you ran 75 for 4x6 at RPE 7 (prescribed 72.5). Chase 4x8 at 75. Neutral neck, eyes on the floor a few feet ahead.', tip:'⚡ Pull the bar to the lower ribs. Full reset on the floor between reps. Explosive pull.' },
+          note:'75 — you ran it there for 4x6. Chase 4x8, then 77.5. Neutral neck, dead stop each rep. Rest 2 min.', tip:'⚡ Pull the bar to the lower ribs. Full reset on the floor between reps. Explosive pull.' },
       ]},
-      { label:'B · Back Hypertrophy', ex:[
-        { id:'B1', name:'Lat Pulldown (wide grip)', sets:3, reps:'8–10', weight:155, rpe:8, compound:true,
-          note:'155 — 150 for a clean 3x10 again, the top of the range. Run 155 for 3x8-10 and stay there unless you miss 8.', tip:'⚡ Bar to upper chest. Lean back ~15°. Drive elbows down, not back.' },
+      { label:'B · Back + traps (straight sets)', ex:[
+        { id:'B1', name:'Lat Pulldown (wide grip)', sets:3, reps:'8–10', weight:135, rpe:8, compound:true,
+          note:'135 — clean 3x10 before the race, which earns 140 once re-entry week is done. Drive the elbows down. Rest 90 s.', tip:'⚡ Bar to upper chest. Lean back ~15°. Drive elbows down, not back.' },
+        { id:'B2', name:'Smith Machine Shrugs', sets:3, reps:'12–15', weight:140, rpe:8,
+          note:'Back after the neck sprain. 140 TOTAL (was 150 before). 2 s hold at the top, no rolling. Any neck pain: stop and skip.', tip:'MUSCLES YOU SHOULD FEEL: Upper traps. FORM: bar in front of the thighs, arms straight (do NOT curl), shrug straight UP toward the ears, 2s squeeze, slow lower. No shoulder rolling. Straps fine if grip fades after rows.' },
       ]},
-      { label:'C · Superset 1 · Biceps + rear delt ("B" pairing — no overlap, each keeps load)', ex:[
+      { label:'C · Superset 1 · Biceps + rear delt', ex:[
         { id:'C1', name:'Dumbbell Curl', sets:3, reps:'12–15', weight:25, rpe:8, ss:'SS1',
-          note:'Superset with Face Pull. HOLD 25 strict with the 4s eccentric — 3x12, chase 3x15.', tip:'MUSCLES YOU SHOULD FEEL: Biceps, peak at the top. FORM: elbows pinned, NO swing, full supination (pinky up) at the top, 2s squeeze, 3s lower. Shoulders/back helping = too heavy.' },
-        { id:'C2', name:'Cable Face Pull', sets:3, reps:'15–20', weight:130, rpe:7, ss:'SS1',
-          note:'Superset with DB Curl. HOLD 130 — 3x15, chase 3x20. No shrug at the end.', tip:'Pull the rope APART at your face. Like flexing your back in the mirror.' },
-      ]},
-      { label:'E · Core', ex:[
-        { id:'E2', name:'Pallof Press', sets:3, reps:'12/side', weight:80, rpe:7,
-          note:'HOLD 80 — 3x12/side clean.', tip:'MUSCLES YOU SHOULD FEEL: Obliques + transverse abdominis. FORM: press straight out, hold 2s, fight the rotation, return slow.' },
+          note:'Superset with Face Pull. 25 strict with a 4 s lower. Chase 3x15, then 30.', tip:'MUSCLES YOU SHOULD FEEL: Biceps, peak at the top. FORM: elbows pinned, NO swing, full supination (pinky up) at the top, 2s squeeze, 3s lower. Shoulders/back helping = too heavy.' },
+        { id:'C2', name:'Cable Face Pull', sets:3, reps:'15–20', weight:120, rpe:7, ss:'SS1',
+          note:'Superset with DB Curl. 120 — 3x15 last time. Chase 3x20, then 125.', tip:'Pull the rope APART at your face. Like flexing your back in the mirror.' },
       ]},
     ],
-    cardio:'10–15 min easy walk. No run today — Monday and Thursday are the run days.'
+    cardio:'Incline walk AFTER lifting (not part of the 60): 20 min this week, 25 next, 30 from Dec 14. 10-12% incline, 3.0-3.3 mph, a pace where you can talk in full sentences.'
   },
 
-  // =============== THURSDAY · UPPER (Pull/Arm focus) ===============
+  // =============== THURSDAY ===============
   {
     id:'upper_pull', day:'Thursday', name:'Upper (Pull/Arm focus)', emoji:'⚡',
     color:'var(--upper)', bg:'var(--upperA)',
     targets:['Chest','Back','Shoulders','Arms','Core'],
-    coach:'RACE PREP · Wk 4 — Pull-ups, Arnold Press and lateral partials are back. Pull-ups stay conservative at 3x4. Run/walk after the session: 30 min, HR under 155. Tomorrow is the last leg day before the race. Target 50-60 min.',
+    coach:'60-MIN PLAN · Upper Pull/Arm (~52 min). Thursday pull-ups are gone (Wednesday only) to fit the hour. Single-Arm Row drops to 3 sets with the slow lower. Two big lifts, then three supersets.',
     groups:[
       { label:'A · Primary Compounds (straight sets)', ex:[
         { id:'A1', name:'Incline Smith Machine Press', sets:4, reps:'6–8', weight:55, rpe:8, compound:true,
-          note:'HOLD 55 — 4x6, the bottom of the range. Chase 4x8.', tip:'⚡ Bench at 30°. Pause 1 sec at chest. Drive feet.' },
-        { id:'A2', name:'Pull-ups', sets:3, reps:'4–5', weight:0, rpe:7, compound:true,
-          note:'2nd exposure, conservative after the neck week. 3x4 clean, 5 if easy. Stop if the neck reacts.', tip:'MUSCLES YOU SHOULD FEEL: Lats + mid-back + biceps. FORM: dead hang, elbows down to the ribs, chest to bar, slow lower. No kipping. Leave 1 rep in the tank.' },
-        { id:'A3', name:'Single Arm DB Row', sets:5, reps:'12–15', weight:50, rpe:8, compound:true,
-          note:'HOLD at the 50 cap — 5x12. Chase 5x15 with the 3s lower.', tip:'Brace on the bench. Drive the elbow to the hip pocket. Hard squeeze at the top.' },
+          note:'55 — 4x6 last time. Chase 4x8, then 57.5. Rest 2-2.5 min.', tip:'⚡ Bench at 30°. Pause 1 sec at chest. Drive feet.' },
+        { id:'A2', name:'Single Arm DB Row', sets:3, reps:'12–15', weight:50, rpe:8, compound:true,
+          note:'50 at the DB cap, 3 s lower every rep. 3 sets now (was 5); the slow lower keeps it hard. Chase 3x15. Rest 60 s between sides.', tip:'Brace on the bench. Drive the elbow to the hip pocket. Hard squeeze at the top.' },
       ]},
       { label:'B · Superset 1 · Triceps + biceps (antagonist)', ex:[
-        { id:'B1', name:'Close Grip Smith Bench', sets:4, reps:'6–8', weight:52.5, rpe:8, ss:'SS1', compound:true,
-          note:'Superset with Incline DB Curl. HOLD 52.5 — 4x6, chase 4x8.', tip:'Hands shoulder-width. Elbows tight. Drive into the mid-chest.' },
-        { id:'B2', name:'Incline Dumbbell Curl', sets:4, reps:'6–8', weight:30, rpe:8, ss:'SS1',
-          note:'HOLD 30 with the 4-second eccentric — 4x6. The slow lower is the progression, not more weight.', tip:'Do not cheat — full stretch at the bottom, let the arms hang back behind the torso.' },
+        { id:'B1', name:'Close Grip Smith Bench', sets:3, reps:'6–8', weight:52.5, rpe:8, ss:'SS1', compound:true,
+          note:'Superset with Incline Curl. 52.5 — 4x6 last time, 3 sets now. Chase 3x8, then 55.', tip:'Hands shoulder-width. Elbows tight. Drive into the mid-chest.' },
+        { id:'B2', name:'Incline Dumbbell Curl', sets:3, reps:'6–8', weight:30, rpe:8, ss:'SS1',
+          note:'Superset with Close Grip. 30 with a 4 s lower. Chase 3x8, then 35.', tip:'Do not cheat — full stretch at the bottom, let the arms hang back behind the torso.' },
       ]},
-      { label:'C · Shoulders', ex:[
-        { id:'C1', name:'Arnold Press', sets:3, reps:'10–12', weight:45, rpe:8, compound:false,
-          note:'BACK at 45 after the neck week. Chase 3x10-12 before 50 (a coarse DB jump). Stop if the neck reacts.', tip:'Rotate as you press. Full delt sweep in one move.' },
+      { label:'C · Superset 2 · Shoulders', ex:[
+        { id:'C1', name:'Arnold Press', sets:3, reps:'10–12', weight:45, rpe:8, ss:'SS2',
+          note:'Superset with Rear Delt Fly. 45 — 3x10. Chase 3x12, then 50 (a big DB jump: if 3x10 is not clean at 50, go back and add a set).', tip:'Rotate as you press. Full delt sweep in one move.' },
+        { id:'C2', name:'Bent-Over DB Rear Delt Fly', sets:3, reps:'10–12', weight:30, rpe:7, ss:'SS2',
+          note:'BACK IN. Superset with Arnold. 30 — the weight you had moved to before race prep. Chase 3x12, then 35.', tip:'MUSCLES YOU SHOULD FEEL: Rear delts (back of the shoulder). FORM: hinge to ~45 degrees, neck neutral, soft elbows, lead with the elbows out to the sides, squeeze 1 s, slow lower. No shrugging.' },
       ]},
-      { label:'E · Shoulders', ex:[
-        { id:'E1', name:'DB Lateral Raise + Lengthened Partials', sets:3, reps:'12+partials', weight:30, rpe:9,
-          note:'BACK to 30 with partials — Monday proves the load. Second exposure of the week, so drop to 25 if the form goes. Stop the partials if the upper traps take over.', tip:'MUSCLES YOU SHOULD FEEL: Side delt (width). FORM: 12 full reps (lead with elbows, slow lower) then partials from the stretched bottom to failure.' },
+      { label:'D · Superset 3 · Side delts + core (laterals only pair with Pallof)', ex:[
+        { id:'D1', name:'DB Lateral Raise + Lengthened Partials', sets:3, reps:'12+partials', weight:30, rpe:9, ss:'SS3',
+          note:'Superset with Pallof. 30 — 12 full reps, then partials to failure. If the 30s are taken, 25 for 15+ plus partials.', tip:'MUSCLES YOU SHOULD FEEL: Side delt (shoulder cap = width). FORM: full reps first (lead with elbows, slight lean, slow lower), then partials from the stretched bottom to failure. If you feel a PINCH at the top (not muscle burn), cap the raise at shoulder height and drop to 15.' },
+        { id:'D2', name:'Pallof Press', sets:3, reps:'12/side', weight:80, rpe:7, ss:'SS3',
+          note:'Superset with Laterals. 80, 12 per side.', tip:'MUSCLES YOU SHOULD FEEL: Obliques + transverse abdominis. FORM: press straight out, hold 2s, fight the rotation, return slow.' },
       ]},
     ],
-    cardio:'RUN/WALK — 30 min after lifting. Easy: 2 min run / 1 min walk, HR under 155. Last run before the Saturday rehearsal.'
+    cardio:'Incline walk AFTER lifting (not part of the 60): 20 min this week, 25 next, 30 from Dec 14. 10-12% incline, 3.0-3.3 mph, a pace where you can talk in full sentences.'
   },
 
-  // =============== FRIDAY · LOWER (Posterior) ===============
+  // =============== FRIDAY ===============
   {
     id:'lower_post', day:'Friday', name:'Lower (Posterior chain)', emoji:'🏋️',
     color:'var(--lower)', bg:'var(--lowerA)',
-    targets:['Hamstrings','Glutes','Lower Back','Core'],
-    coach:'RACE PREP · Wk 4 — lightest leg day: Deadlift and RDL cut to 3 sets at RPE 7, calf raises out. SATURDAY = RACE REHEARSAL: 5K easy (11:00-11:30/mi), 20 min break, then 4 miles at race strategy (1 mi run / 0.25 mi walk, HR 150-160). Use race breakfast, race shoes and the gels you will race with. Send the export, Saturday splits and how the calves feel.',
+    targets:['Hamstrings','Glutes','Lower Back','Calves','Core'],
+    coach:'60-MIN PLAN · Posterior (~45 min, your shortest day). Warm-up: 2x12 slow eccentric calf raises. Deadlift and RDL as straight sets, no ramping in the working sets. Send the Friday export with your weigh-ins.',
     groups:[
       { label:'A · Primary Compounds (straight sets)', ex:[
-        { id:'A1', name:'Smith Conventional Deadlift', sets:3, reps:'4–5', weight:100, rpe:7, compound:true,
-          note:'HOLD 100, 3 sets at RPE 7 — crisp reps, no grinding. Rehearsal is tomorrow. Neutral neck, eyes on the floor.', tip:'⚡ Brace, push the floor away, hips and shoulders rise together. Lock out with the glutes.' },
-        { id:'A2', name:'Romanian Deadlift', sets:3, reps:'6–8', weight:90, rpe:7, compound:true,
-          note:'HOLD 90, 3 sets at RPE 7 — 4x8 clean last week. Stays here until after the race.', tip:'Push the hips back, knees soft, bar hugs the legs. Deep stretch at the bottom.' },
+        { id:'A1', name:'Smith Conventional Deadlift', sets:4, reps:'4–5', weight:100, rpe:8, compound:true,
+          note:'100 — 3x5 at RPE 7 during race prep. Own 4x5 at RPE 8, then 105. Warm up separately, no ramping. Rest 2.5 min.', tip:'⚡ Brace, push the floor away, hips and shoulders rise together. Lock out with the glutes.' },
+        { id:'A2', name:'Romanian Deadlift', sets:3, reps:'6–8', weight:90, rpe:8, compound:true,
+          note:'90 — 3x8 at RPE 7 during race prep. 3 sets now. Own 3x8 at RPE 8, then 95. Rest 2 min.', tip:'Push the hips back, knees soft, bar hugs the legs. Deep stretch at the bottom.' },
       ]},
-      { label:'B · Core', ex:[
-        { id:'B1', name:'Cable Wood Chop', sets:3, reps:'12–15/side', weight:80, rpe:7,
-          note:'HOLD 80 — 3x12, chase 3x15/side. Core rotates, not just the arms.', tip:'MUSCLES YOU SHOULD FEEL: Obliques (side of the waist), especially the side opposite the cable. FORM: cable HIGH, both hands at the upper shoulder, rotate AND chop down across to the opposite hip, pivot the back foot. The core rotates, not just the arms — controlled, no swinging.' },
+      { label:'B · Superset 1 · Calf + oblique (Smith calf + cable chop, no bar swap)', ex:[
+        { id:'B1', name:'Standing Calf Raise (Smith)', sets:4, reps:'12–15', weight:150, rpe:8, ss:'SS1',
+          note:'Superset with Wood Chop. 150 TOTAL. Own 4x15, then 155.', tip:'MUSCLES YOU SHOULD FEEL: Gastrocnemius (diamond calf). FORM: balls of feet on a block, heels hang, 1s squeeze top, 2s stretch bottom. Legs straight for the gastroc.' },
+        { id:'B2', name:'Cable Wood Chop', sets:3, reps:'12–15/side', weight:80, rpe:7, ss:'SS1',
+          note:'Superset with Calf. 80 — 3x15 last time. Chase 3x15 at RPE 8, then 85.', tip:'MUSCLES YOU SHOULD FEEL: Obliques (side of the waist), especially the side opposite the cable. FORM: cable HIGH, both hands at the upper shoulder, rotate AND chop down across to the opposite hip, pivot the back foot. The core rotates, not just the arms — controlled, no swinging.' },
       ]},
-      { label:'C · Calf Prehab (not training)', ex:[
-        { id:'C1', name:'Eccentric Calf Raise (bodyweight)', sets:2, reps:'12', weight:0, rpe:6,
-          note:'Replaces the Smith calf raise until after the race. Then a bent-knee calf stretch, 2x30s per side. If the lower calf / Achilles is PAINFUL rather than stiff, skip this and tell me.', tip:'Rise on both feet, lower on ONE foot over 3 seconds. Slow is the point. No bouncing at the bottom.' },
+      { label:'C · Superset 2 · Quad pump + core', ex:[
+        { id:'C1', name:'Goblet Squat (high rep)', sets:3, reps:'12–15', weight:50, rpe:7, ss:'SS2',
+          note:'BACK IN. Superset with the crunch. 50 at the DB cap. Chase 3x15.', tip:'MUSCLES YOU SHOULD FEEL: Quads (pump work after the hinges). FORM: DB at the chest, full depth, controlled down, drive through midfoot. Stop 1-2 reps short of failure.' },
+        { id:'C2', name:'Weighted Lying Crunch (tempo)', sets:3, reps:'15–20', weight:25, rpe:8, ss:'SS2',
+          note:'Superset with Goblet. 25lb plate on the chest, not hands behind the head. Chase 3x20, then 30.', tip:'MUSCLES YOU SHOULD FEEL: Upper abs. FORM: plate held flat on the chest with both hands (NOT hands behind the head, which strains the neck), chin slightly tucked, curl the ribs toward the hips: 3 s up, 1 s squeeze, 3 s down. Lower back stays down.' },
       ]},
     ],
-    cardio:'10–15 min easy walk. Rehearsal tomorrow — nothing hard today.'
+    cardio:'Incline walk after lifting: keep it easy on leg days, same 20-30 min build. 10-12% incline, conversational pace.'
   }
 ];
-
-// ═══════════════════════════════════════════════
-// MINI · BEGINNER BLOCK 1 (Nov 2 – Nov 29, 2026)
-// Home: bodyweight + 2 lb / 5 lb DBs. Fat loss, 1,600 kcal.
-// RIGHT WRIST (surgery ~5 yrs ago, fine now): no loaded wrist extension —
-//   push-ups on fists/DB handles, planks on forearms, neutral-grip pressing.
-// Sets + RPE come from the WEEK (wk:[w1,w2,w3,w4]); prog:true lifts follow MINI_RPE.
-// Double progression: top of rep range on all sets, 2 sessions running → next DB.
-// Weights logged = ONE dumbbell.
-// ═══════════════════════════════════════════════
-const MINI_RPE = [6,7,8,6];
-const MINI_WEEKS = [
-  { title:'Week 1 · Learn the moves', steps:6000,
-    body:'2 sets of each lift, RPE 6 — finish every set feeling like you could do 4 more. Form is the only goal this week. Rest 60–90 sec. Any wrist pain → skip that move and tell Ravi.' },
-  { title:'Week 2 · Build volume', steps:7500,
-    body:'3 sets now, RPE 7 — the last 2–3 reps should feel like work. Same weights as Week 1 unless a set felt too easy.' },
-  { title:'Week 3 · Push the reps', steps:9000,
-    body:'3 sets, RPE 8 — chase the top of each rep range. Hit the top on every set two sessions in a row → next dumbbell up.' },
-  { title:'Week 4 · Easy week', steps:10000,
-    body:'2 sets, same weights, RPE 6. Let the body catch up. Friday: export the month and send it with waist/arm measurements.' }
-];
-const P_MINI = [
-  // =============== MONDAY · STRENGTH A ===============
-  {
-    id:'mini_full_a', day:'Monday', name:'Strength A (Full body)', emoji:'🌸',
-    color:'var(--upper)', bg:'var(--upperA)',
-    targets:['Legs','Glutes','Chest','Back','Core'],
-    coach:'5 min warm-up first: marching, arm circles, 10 bodyweight squats, 10 hip hinges. Then the lifts below, 60–90 sec rest. Finish with 5 min of stretching. Target 40–45 min.',
-    groups:[
-      { label:'A · Legs', ex:[
-        { id:'A1', name:'Goblet Squat to Chair', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'Start with the 5 lb DB. If it feels light, good — the job right now is depth and control. Once 3×12 is clean twice, move to a heavier DB.',
-          tip:'MUSCLES: Front of thighs + glutes. FORM: hold the DB at your chest, feet shoulder-width, sit back and down until you lightly touch the chair, stand up tall. Knees follow the toes.' },
-        { id:'A2', name:'DB Romanian Deadlift', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'One 5 lb DB in each hand. Log the weight of ONE dumbbell.',
-          tip:'MUSCLES: Back of thighs + glutes. FORM: soft knees, push the hips BACK like closing a car door with your butt, DBs slide down the thighs to mid-shin, flat back, squeeze glutes to stand.' },
-      ]},
-      { label:'B · Upper body', ex:[
-        { id:'B1', name:'Incline Push-up (counter/table)', sets:3, reps:'6–10', weight:0, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'WRIST: hands on fists or gripping the dumbbells as handles so the wrist stays straight. Never flat palms. Higher surface = easier.',
-          tip:'MUSCLES: Chest + back of arms. FORM: body in one straight line head to heels, lower the chest to the edge, elbows at ~45° from the body, push away.' },
-        { id:'B2', name:'Bent-Over DB Row (both arms)', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'No hand on a bench — so no weight on the wrist.',
-          tip:'MUSCLES: Upper back. FORM: hinge forward ~45°, flat back, pull the DBs to the hips, squeeze the shoulder blades together, lower slowly.' },
-      ]},
-      { label:'C · Glutes + core', ex:[
-        { id:'C1', name:'Glute Bridge', sets:3, reps:'12–15', weight:0, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'Bodyweight first. When 3×15 is easy, rest the 5 lb DB on the hips.',
-          tip:'MUSCLES: Glutes. FORM: lie on your back, feet flat near the butt, push through the heels, squeeze 1 sec at the top. Ribs down — no arching the lower back.' },
-        { id:'C2', name:'Dead Bug', sets:3, reps:'6/side', weight:0, rpe:7, wk:[2,3,3,2],
-          note:'Slow and controlled. Quality over reps.',
-          tip:'MUSCLES: Deep core. FORM: on your back, arms up, knees at 90°. Lower opposite arm + leg slowly while the lower back stays PRESSED into the floor.' },
-      ]},
-    ],
-    cardio:'Steps: hit today\'s step target (see the Diet tab). A 15–20 min walk after dinner is the easiest way to get there.'
-  },
-
-  // =============== TUESDAY · CARDIO + CORE ===============
-  {
-    id:'mini_cardio_a', day:'Tuesday', name:'Cardio + Core', emoji:'🚶‍♀️',
-    color:'var(--pull)', bg:'var(--pullA)',
-    targets:['Cardio','Core','Mobility'],
-    coach:'Low impact — no jumping, no weight on the hands. Option: swap the circuit for a 30-min brisk walk, then do the core + mobility. Target 40–45 min.',
-    groups:[
-      { label:'A · Low-impact circuit', ex:[
-        { id:'A1', name:'Low-Impact Circuit', sets:4, reps:'5×40s', weight:0, rpe:6, wk:[3,4,4,3],
-          note:'Each set = ONE round of the 5 moves: 40 sec on, 20 sec off each. Rest 1 min between rounds.',
-          tip:'MOVES: ① High-knee march ② Bodyweight squat ③ Alternating step-back lunge ④ Standing oblique crunch (elbow to knee) ⑤ Side-step skater (no jump). Breathing hard but able to talk.' },
-      ]},
-      { label:'B · Core', ex:[
-        { id:'B1', name:'Dead Bug', sets:2, reps:'6/side', weight:0, rpe:7, wk:[2,2,3,2],
-          tip:'Lower back stays pressed into the floor the whole time.' },
-        { id:'B2', name:'Bird Dog', sets:2, reps:'6/side', weight:0, rpe:6, wk:[2,2,3,2],
-          note:'WRIST: do it on forearms if the right wrist complains on hands.',
-          tip:'On all fours, reach opposite arm + leg long, hold 2 sec, no hip twisting.' },
-        { id:'B3', name:'Glute Bridge Hold', sets:2, reps:'20–30s', weight:0, rpe:6, wk:[2,2,3,2],
-          tip:'Log seconds in the Reps box. Squeeze the glutes the whole hold.' },
-        { id:'B4', name:'Forearm Side Plank', sets:2, reps:'15–25s/side', weight:0, rpe:7, wk:[2,2,3,2],
-          tip:'Log seconds per side in the Reps box. Knees down is fine. On the forearm — not the hand.' },
-      ]},
-      { label:'C · Mobility', ex:[
-        { id:'C1', name:'Mobility Flow', sets:1, reps:'10 min', weight:0, rpe:3, wk:[1,1,1,1],
-          tip:'Hip flexor stretch, hamstring stretch, cat-cow (on forearms), child\'s pose, open-book upper-back rotation. 30–45 sec each.' },
-      ]},
-    ],
-    cardio:'Steps count too — today\'s target is on the Diet tab.'
-  },
-
-  // =============== WEDNESDAY · STRENGTH B ===============
-  {
-    id:'mini_full_b', day:'Wednesday', name:'Strength B (Full body)', emoji:'🌸',
-    color:'var(--upper)', bg:'var(--upperA)',
-    targets:['Legs','Glutes','Shoulders','Back','Core'],
-    coach:'5 min warm-up first. 60–90 sec rest between sets. Finish with 5 min of stretching. Target 40–45 min.',
-    groups:[
-      { label:'A · Legs + shoulders', ex:[
-        { id:'A1', name:'Reverse Lunge', sets:3, reps:'8/leg', weight:0, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'Bodyweight for Weeks 1–2. Hold a wall or chair for balance if needed. DBs come in once it feels steady.',
-          tip:'MUSCLES: Glutes + thighs. FORM: step BACK, lower until both knees are ~90°, front knee over the ankle, push through the front heel to stand.' },
-        { id:'A2', name:'Seated DB Shoulder Press (neutral grip)', sets:3, reps:'8–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'WRIST: palms facing each other the whole rep — easiest position for the wrist.',
-          tip:'MUSCLES: Shoulders. FORM: sit tall, DBs at shoulder height, press up, slow lower. No arching the lower back.' },
-      ]},
-      { label:'B · Back + shoulders', ex:[
-        { id:'B1', name:'Split-Stance One-Arm Row', sets:3, reps:'10–12/side', weight:5, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'Free hand rests on the front thigh — no weight through the wrist.',
-          tip:'MUSCLES: Upper back + lats. FORM: staggered stance, hinge forward, pull the elbow back to the hip, squeeze, lower slowly.' },
-        { id:'B2', name:'DB Lateral Raise', sets:3, reps:'12–15', weight:2, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'2 lb DBs. Light is correct here — the side delt is a small muscle.',
-          tip:'MUSCLES: Side of the shoulders (the shape at the top of the arms). FORM: slight lean, lead with the elbows, raise to shoulder height, lower over 2–3 sec.' },
-      ]},
-      { label:'C · Glutes + core', ex:[
-        { id:'C1', name:'Single-Leg Glute Bridge', sets:3, reps:'8–10/side', weight:0, rpe:7, prog:true, wk:[2,3,3,2],
-          tip:'MUSCLES: Glutes. FORM: one foot planted, other leg straight up or bent, drive through the heel, hips level.' },
-        { id:'C2', name:'Forearm Side Plank', sets:3, reps:'15–25s/side', weight:0, rpe:7, wk:[2,3,3,2],
-          tip:'Log seconds per side in the Reps box. Knees down is fine.' },
-      ]},
-    ],
-    cardio:'Steps: hit today\'s target (see the Diet tab).'
-  },
-
-  // =============== THURSDAY · CARDIO + CORE ===============
-  {
-    id:'mini_cardio_b', day:'Thursday', name:'Cardio + Core', emoji:'🚶‍♀️',
-    color:'var(--pull)', bg:'var(--pullA)',
-    targets:['Cardio','Core','Mobility'],
-    coach:'Same as Tuesday. Low impact, no hands on the floor. A 30-min brisk walk can replace the circuit. Target 40–45 min.',
-    groups:[
-      { label:'A · Low-impact circuit', ex:[
-        { id:'A1', name:'Low-Impact Circuit', sets:4, reps:'5×40s', weight:0, rpe:6, wk:[3,4,4,3],
-          note:'Each set = ONE round of the 5 moves: 40 sec on, 20 sec off each. Rest 1 min between rounds.',
-          tip:'MOVES: ① High-knee march ② Bodyweight squat ③ Alternating step-back lunge ④ Standing oblique crunch (elbow to knee) ⑤ Side-step skater (no jump).' },
-      ]},
-      { label:'B · Core', ex:[
-        { id:'B1', name:'Dead Bug', sets:2, reps:'6/side', weight:0, rpe:7, wk:[2,2,3,2],
-          tip:'Lower back stays pressed into the floor the whole time.' },
-        { id:'B2', name:'Bird Dog', sets:2, reps:'6/side', weight:0, rpe:6, wk:[2,2,3,2],
-          note:'WRIST: do it on forearms if the right wrist complains on hands.',
-          tip:'Reach opposite arm + leg long, hold 2 sec, no hip twisting.' },
-        { id:'B3', name:'Glute Bridge Hold', sets:2, reps:'20–30s', weight:0, rpe:6, wk:[2,2,3,2],
-          tip:'Log seconds in the Reps box.' },
-        { id:'B4', name:'Forearm Side Plank', sets:2, reps:'15–25s/side', weight:0, rpe:7, wk:[2,2,3,2],
-          tip:'Log seconds per side in the Reps box. Knees down is fine.' },
-      ]},
-      { label:'C · Mobility', ex:[
-        { id:'C1', name:'Mobility Flow', sets:1, reps:'10 min', weight:0, rpe:3, wk:[1,1,1,1],
-          tip:'Hip flexor stretch, hamstring stretch, cat-cow (on forearms), child\'s pose, open-book upper-back rotation. 30–45 sec each.' },
-      ]},
-    ],
-    cardio:'Steps count too — today\'s target is on the Diet tab.'
-  },
-
-  // =============== FRIDAY · STRENGTH C ===============
-  {
-    id:'mini_full_c', day:'Friday', name:'Strength C (Full body + arms)', emoji:'🌸',
-    color:'var(--upper)', bg:'var(--upperA)',
-    targets:['Legs','Chest','Back','Arms','Core'],
-    coach:'5 min warm-up first. 60–90 sec rest between sets. End of week: open the Log tab → Export → send it to Ravi. Target 40–45 min.',
-    groups:[
-      { label:'A · Legs + chest', ex:[
-        { id:'A1', name:'Sumo Goblet Squat', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          tip:'MUSCLES: Inner thighs + glutes + quads. FORM: wide stance, toes out, DB held at the chest, sit straight down, knees push OUT over the toes.' },
-        { id:'A2', name:'DB Floor Press (neutral grip)', sets:3, reps:'8–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'WRIST: palms facing each other — the wrist-safe chest press.',
-          tip:'MUSCLES: Chest + back of arms. FORM: lie on the floor, knees bent, lower until the upper arms touch the floor, press up.' },
-      ]},
-      { label:'B · Hinge + back', ex:[
-        { id:'B1', name:'DB Romanian Deadlift', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, compound:true, wk:[2,3,3,2],
-          note:'Same weight as Monday.',
-          tip:'Hips BACK, flat back, DBs slide down the thighs, squeeze glutes to stand.' },
-        { id:'B2', name:'Bent-Over DB Row (both arms)', sets:3, reps:'10–12', weight:5, rpe:7, prog:true, wk:[2,3,3,2],
-          note:'Same weight as Monday.',
-          tip:'Hinge ~45°, pull DBs to the hips, squeeze the shoulder blades.' },
-      ]},
-      { label:'C · Arms + core', ex:[
-        { id:'C1', name:'Hammer Curl', sets:2, reps:'10–12', weight:5, rpe:7, prog:true, wk:[2,2,2,2],
-          note:'Neutral grip (thumbs up) — easiest on the wrist.',
-          tip:'MUSCLES: Biceps + forearm. FORM: elbows pinned to the sides, no swinging, lower slowly.' },
-        { id:'C2', name:'Overhead DB Tricep Extension', sets:2, reps:'10–12', weight:5, rpe:7, prog:true, wk:[2,2,2,2],
-          note:'One DB held with both hands.',
-          tip:'MUSCLES: Back of the arms. FORM: elbows point up and stay close to the head, lower the DB behind the head, extend up.' },
-        { id:'C3', name:'Forearm Plank', sets:3, reps:'20–30s', weight:0, rpe:7, wk:[2,3,3,2],
-          tip:'Log seconds in the Reps box. On forearms. Straight line, glutes squeezed, breathe.' },
-      ]},
-    ],
-    cardio:'Steps: hit today\'s target. Weekend: walk with Ravi.'
-  }
-];
-
-const P = IS_MINI ? P_MINI : P_RAVI;
 
 const MUSCLE_MAP = {
   upper_push: { label:'Upper P', color:'var(--upper)' },
@@ -912,14 +637,13 @@ const DAY_EMOJIS = ['🔥','🦵','💪','⚡','🏋️'];
 let curSess = null;
 let timerStart = null, timerAccumulated = 0, timerOn = false, timerIv = null;
 let restStart = null, restOn = false, restIv = null;
-let log = JSON.parse(localStorage.getItem(PROF.logKey) || '[]');
-let bwLog = JSON.parse(localStorage.getItem(PROF.bwKey) || '[]');
-let dailyLog = PROF.dailyKey ? JSON.parse(localStorage.getItem(PROF.dailyKey) || '[]') : [];
+let log = JSON.parse(localStorage.getItem('ravi_gymlog_v3') || '[]');
+let bwLog = JSON.parse(localStorage.getItem('ravi_bw_v3') || '[]');
 let setCounters = {};
 
-// One-time migration: if v3 log empty but v2 had data, copy it over (Ravi only)
+// One-time migration: if v3 log empty but v2 had data, copy it over
 (function migrate(){
-  if(!IS_MINI && log.length===0){
+  if(log.length===0){
     const old = JSON.parse(localStorage.getItem('ravi_gymlog') || '[]');
     if(old.length>0){
       log = old;
@@ -934,7 +658,7 @@ let setCounters = {};
 function tick() {
   const n = new Date();
   const t = n.getHours().toString().padStart(2,'0') + ':' + n.getMinutes().toString().padStart(2,'0');
-  ['clk','clk2','clk3','clk4'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=t; });
+  ['clk','clk2','clk3'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=t; });
   const h = n.getHours();
   document.getElementById('greeting').textContent = h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,';
 }
@@ -944,20 +668,17 @@ tick(); setInterval(tick, 15000);
 // PROGRAMME TIMELINE
 // ═══════════════════════════════════════════════
 // ── CUT PHASE (Mesocycle 02) ──
-// Re-anchored Mon Jul 13, 2026 = Cut Phase Week 1 (calibration deload).
-// The previous 12-week hypertrophy mesocycle (anchored Apr 27) is complete.
-// We now run WEEK BY WEEK: loads are wired each Friday from the logs, so deloads
-// are set EXPLICITLY via FORCE_DELOAD_WEEKS rather than auto-fired on Wk 4.
-const PROG_ANCHOR = IS_MINI ? new Date(2026, 10, 2) /* Mini Block 1 Wk 1 = Mon Nov 2, 2026 */ : new Date(2026, 6, 13); // July 13, 2026 — Cut Wk 1
+// Re-anchored Mon Nov 30, 2026 = 60-MIN PLAN Week 1 (post-race re-entry week).
+// Previous phases: hypertrophy mesocycle (Apr 27 anchor), cut + race prep (Jul 13 anchor, ended at the Nov 14 race).
+// Run WEEK BY WEEK: loads are wired each Friday from the logs; deloads are set
+// EXPLICITLY via FORCE_DELOAD_WEEKS.
+const PROG_ANCHOR = new Date(2026, 10, 30); // Nov 30, 2026 — Wk 1 (re-entry)
 const WEEKS_PER_BLOCK = 4;
 const SKIPPED_WEEKS = []; // none in this phase
 // Weeks explicitly run as a deload. Update this each week as we reach one.
-const FORCE_DELOAD_WEEKS = IS_MINI ? [] /* Mini: easy week handled by MINI_WEEKS */ : [
-  new Date(2026, 6, 13).getTime(), // Mon Jul 13, 2026 — calibration deload (opened the cut)
-  new Date(2026, 7, 10).getTime(), // Mon Aug 10, 2026 — deload + refeed (phase wk 5)
-  new Date(2026, 8, 7).getTime(),  // Mon Sep 7, 2026 — Block 2 deload (phase wk 9)
-  new Date(2026, 9, 5).getTime(),  // Mon Oct 5, 2026 — Block 3 deload (phase wk 13)
-  new Date(2026, 10, 9).getTime()  // Mon Nov 9, 2026 — RACE WEEK taper (half marathon Nov 14)
+const FORCE_DELOAD_WEEKS = [
+  new Date(2026, 10, 30).getTime(), // Mon Nov 30, 2026 — RE-ENTRY week after the race (one set fewer, RPE 7)
+  new Date(2026, 11, 28).getTime()  // Mon Dec 28, 2026 — holiday-week deload (wk 5)
 ];
 
 function getProgramPosition(now){
@@ -975,9 +696,7 @@ function getProgramPosition(now){
   const block = Math.floor(weekIdx / WEEKS_PER_BLOCK) + 1;
   const week = (weekIdx % WEEKS_PER_BLOCK) + 1;
   // Determine the Monday of the *actual calendar* current week to check no-deload override
-  // Calendar-day math (not ms) so DST changes (e.g. Nov 1) don't shift the week start by an hour
-  const cws = new Date(a); cws.setDate(a.getDate() + Math.floor(days/7)*7);
-  const calWeekStart = cws.getTime();
+  const calWeekStart = a.getTime() + Math.floor(days/7)*7*86400000;
   const isForceDeload = FORCE_DELOAD_WEEKS.some(t => t === calWeekStart);
   const isDeload = isForceDeload; // deloads set explicitly per week (FORCE_DELOAD_WEEKS)
   const daysIntoWeek = days % 7;                  // 0=Mon, 6=Sun
@@ -993,11 +712,9 @@ function buildBanner(){
   const secEl = document.getElementById('sec-title');
   if(!titleEl) return;
 
-  if(IS_MINI){ buildMiniBanner(pos, titleEl, subEl, wkEl, secEl); return; }
-
   const phaseWeek = (pos.weekIdx||0) + 1;
 
-  // Cut extended beyond the original 13 wks (stall Aug-Sep pushed the timeline out).
+  // 60-min plan horizon (reassess well before this).
   if(phaseWeek > 20){
     titleEl.textContent = `Fat Loss Cut · phase complete`;
     subEl.textContent = `Send final logs + measurements — time to reassess and design what's next.`;
@@ -1006,40 +723,20 @@ function buildBanner(){
     return;
   }
 
-  titleEl.textContent = `Fat Loss Cut`;
+  titleEl.textContent = `Fat Loss Cut · 60-min plan`;
   wkEl.textContent = `WK ${phaseWeek}`;
 
   if(pos.isDeload){
     if(phaseWeek === 1){
-      subEl.textContent = `🔵 Calibration deload · groove new moves light · load from Jul 20`;
+      subEl.textContent = `🔵 Re-entry week · one set fewer, RPE 7 · full sets from Dec 7`;
     } else {
-      subEl.textContent = `🔵 Deload + refeed week · hold weight, cut sets, then push`;
+      subEl.textContent = `🔵 Deload week · hold weight, cut sets, then push`;
     }
   } else {
-    subEl.textContent = `Deficit · compounds heavy & straight · everything else supersets`;
+    subEl.textContent = `Deficit · 60-min lifting cap · incline walk after`;
   }
 
   secEl.textContent = `Cut · Week ${phaseWeek} split`;
-}
-
-// ── MINI timeline helpers ──
-function miniWeekNum(){ return (getProgramPosition(new Date()).weekIdx||0) + 1; }      // 1, 2, 3, ...
-function miniWeekIdx(){ return Math.min(miniWeekNum(), 4) - 1; }                      // 0..3 into MINI_WEEKS
-function miniStepTarget(){ return miniWeekNum() > 4 ? 10000 : MINI_WEEKS[miniWeekIdx()].steps; }
-function buildMiniBanner(pos, titleEl, subEl, wkEl, secEl){
-  const n = miniWeekNum();
-  const notStarted = new Date() < PROG_ANCHOR;
-  titleEl.textContent = 'Beginner Block 1 · Fat loss';
-  wkEl.textContent = n > 4 ? 'DONE' : `WK ${n}`;
-  if(notStarted){
-    subEl.textContent = 'Starts Mon Nov 2 · 1,600 kcal · ~6,000 steps/day';
-  } else if(n > 4){
-    subEl.textContent = 'Block 1 done 🎉 Export the month + measurements and send to Ravi';
-  } else {
-    const w = MINI_WEEKS[n-1];
-    subEl.textContent = `${w.title} · ${w.steps.toLocaleString()} steps/day · 1,600 kcal`;
-  }
-  secEl.textContent = n > 4 ? 'Repeat Week 3 until the new block is in' : `Week ${n} plan`;
 }
 
 // ═══════════════════════════════════════════════
@@ -1047,8 +744,8 @@ function buildMiniBanner(pos, titleEl, subEl, wkEl, secEl){
 // ═══════════════════════════════════════════════
 function buildWeek() {
   const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const DT=IS_MINI?['Full A','Cardio','Full B','Cardio','Full C','Walk','Rest']:['Upper P','Lower Q','Pull','Upper L','Lower P','Walk','Rest'];
-  const DE=IS_MINI?['🌸','🚶‍♀️','🌸','🚶‍♀️','🌸','🚶','🌿']:['🔥','🦵','💪','⚡','🏋️','🚶','🌿'];
+  const DT=['Upper P','Lower Q','Pull','Upper L','Lower P','Walk','Rest'];
+  const DE=['🔥','🦵','💪','⚡','🏋️','🚶','🌿'];
   const now=new Date();
   const dow=now.getDay();
   const mo = dow===0 ? -6 : 1-dow;
@@ -1142,23 +839,13 @@ function openSession(idx) {
   let h='';
   if(isDeload){
     const pw = (pos.weekIdx||0)+1;
-    const dlLabel = pw===1 ? 'CALIBRATION DELOAD — Cut · Wk 1' : `DELOAD + REFEED — Cut · Wk ${pw}`;
+    const dlLabel = pw===1 ? 'RE-ENTRY WEEK — Wk 1' : `DELOAD — Wk ${pw}`;
     const dlBody = pw===1
-      ? 'Reduced sets, RPE ≤7 — walk out fresh. Job this week: find the weights on the new moves (Decline DB Press, High-Low Crossover) and groove Pull-ups LIGHT. We lock loads Friday.'
-      : 'Sets reduced ~40–50%. Weights held. RPE ≤7 — leave 3+ in the tank. DO NOT PR. Calories to maintenance this week.';
+      ? 'First week back after the race. One set fewer per lift, same weights, RPE 7 max: leave 3 reps in the tank. Full sets at RPE 8 from Mon Dec 7.'
+      : 'One set fewer per lift. Weights held. RPE 7 max, leave 3+ in the tank. No PRs. Calories to maintenance this week.';
     h+=`<div class="coach-note" style="background:rgba(77,166,255,0.15);border-color:var(--accent2);">
       <div class="coach-icon">🔵</div>
       <div><b style="color:var(--accent2);">${dlLabel}</b><br>${dlBody}</div>
-    </div>`;
-  }
-  // MINI: sets/RPE come from the week (after Wk 4, repeat Wk 3 until the next block is wired)
-  const miniN = IS_MINI ? miniWeekNum() : 0;
-  const miniSetIdx = IS_MINI ? (miniN > 4 ? 2 : miniN - 1) : 0;
-  if(IS_MINI){
-    const w = MINI_WEEKS[miniSetIdx];
-    h+=`<div class="coach-note" style="background:rgba(77,166,255,0.12);border-color:var(--pull);">
-      <div class="coach-icon">📅</div>
-      <div><b style="color:var(--pull);">${miniN > 4 ? 'Repeating Week 3 · new block coming' : w.title}</b><br>${w.body}</div>
     </div>`;
   }
   if(s.coach){
@@ -1176,10 +863,6 @@ function openSession(idx) {
         if(ex.compound){ effSets = Math.max(3, ex.sets - 1); }
         else { effSets = Math.max(2, ex.sets - 1); }
         effRpe = 7; // Cap RPE at 7 during deload
-      }
-      if(IS_MINI){
-        if(ex.wk) effSets = ex.wk[miniSetIdx];
-        if(ex.prog) effRpe = MINI_RPE[miniSetIdx];
       }
       const rc=effRpe>=9?'rpe9':effRpe>=8?'rpe8':'rpe7';
       const dw=ex.weight!==null?ex.weight:'';
@@ -1378,7 +1061,7 @@ function saveSession(){
     duration:Math.round(getElapsedSec()/60), exercises
   };
   log.unshift(entry);
-  localStorage.setItem(PROF.logKey,JSON.stringify(log));
+  localStorage.setItem('ravi_gymlog_v3',JSON.stringify(log));
   closeModal(); resetTimer(); resetRest();
   document.querySelector('.nav-bar').style.display='flex';
   showToast('Session saved! 💪');
@@ -1516,7 +1199,7 @@ function confirmExport(){
 }
 
 function generateExportText(entries){
-  let txt='=====================================\nLIFT LOG\n=====================================\n\nATHLETE: '+PROF.name+'\n\n-------------------------------------\nSESSION LOG\n-------------------------------------\n\n';
+  let txt='=====================================\nLIFT LOG\n=====================================\n\nATHLETE: Ravi\n\n-------------------------------------\nSESSION LOG\n-------------------------------------\n\n';
   // Sort chronologically (oldest first)
   const sorted=[...entries].sort((a,b)=>parseEntryDate(a.date)-parseEntryDate(b.date));
   sorted.forEach(e=>{
@@ -1539,7 +1222,6 @@ function generateExportText(entries){
     const avg=(bwSorted.reduce((a,b)=>a+b.weight,0)/bwSorted.length).toFixed(1);
     txt+=`\nEntries: ${bwSorted.length} · Average: ${avg} lbs · Latest: ${bwSorted[bwSorted.length-1].weight} lbs\n\n`;
   }
-  if(IS_MINI) txt+=miniCheckinExport(sorted);
   txt+='=====================================\nEND OF LOG\n=====================================\n';
   const prev=document.getElementById('eprev');
   prev.textContent=txt; prev.classList.add('show');
@@ -1592,7 +1274,7 @@ function addBw(){
     const [db,mb,yb]=b.date.split('/').map(Number);
     return new Date(ya,ma-1,da)-new Date(yb,mb-1,db);
   });
-  localStorage.setItem(PROF.bwKey,JSON.stringify(bwLog));
+  localStorage.setItem('ravi_bw_v3',JSON.stringify(bwLog));
   document.getElementById('bw-in').value='';
   showToast('Body weight logged!');
   buildBwChart();
@@ -1743,7 +1425,6 @@ function drawChart(name, data){
 }
 
 function buildVolBars(){
-  if(IS_MINI){ buildVolBarsGeneric(); return; }
   const counts={upper_push:0,lower_quad:0,pull:0,upper_pull:0,lower_post:0};
   log.forEach(e=>{
     const ref=(e.sessId||'').toLowerCase();
@@ -1770,218 +1451,6 @@ function buildVolBars(){
 }
 
 // ═══════════════════════════════════════════════
-// PROFILE CHROME — names, titles, tabs per profile
-// ═══════════════════════════════════════════════
-function applyProfileChrome(){
-  const ht = document.getElementById('home-title');
-  if(ht) ht.innerHTML = IS_MINI ? `Let's move, <em>Mini.</em>` : `Let's lift, <em>Ravi.</em>`;
-  if(IS_MINI){
-    document.title = 'Mini Lifts';
-    const m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    if(m) m.setAttribute('content','Mini Lifts');
-    const nd = document.getElementById('nav-diet');
-    if(nd) nd.style.display = '';
-  }
-}
-
-// Generic volume bars (Mini) — one bar per session in the active programme
-function buildVolBarsGeneric(){
-  const counts = {};
-  P.forEach(s => counts[s.id] = 0);
-  log.forEach(e => {
-    if(counts.hasOwnProperty(e.sessId)) counts[e.sessId] += e.exercises.reduce((a,ex)=>a+ex.sets.length,0);
-  });
-  const max = Math.max(...Object.values(counts),1);
-  document.getElementById('vol-bars').innerHTML = P.map(s=>`
-    <div class="vol-row">
-      <div class="vol-label">${s.day.slice(0,3)}</div>
-      <div class="vol-track"><div class="vol-fill" style="width:${Math.round((counts[s.id]/max)*100)}%;background:${s.color};"></div></div>
-      <div class="vol-num" style="color:${s.color}">${counts[s.id]}</div>
-    </div>`).join('');
-}
-
-// ═══════════════════════════════════════════════
-// MINI · DIET (1,600 kcal) + DAILY CHECK-IN
-// Proteins: chicken / eggs / shrimp (sometimes). No nuts, no milk, no shakes.
-// ═══════════════════════════════════════════════
-const MINI_DIET = {
-  targets:[
-    { n:'1,600', l:'kcal / day' },
-    { n:'100–120 g', l:'protein / day' },
-    { n:'45–50 g', l:'fat (incl. 15–25 g oil)' },
-    { n:'~160 g', l:'carbs' }
-  ],
-  meals:[
-    { name:'🍳 Breakfast', macro:'~385 kcal · 26 g P', rows:[
-      ['Egg bhurji — 2 whole eggs + 2 egg whites, onion/tomato/chilli','5 g oil'],
-      ['Whole-wheat bread, 2 slices — OR ½ plain bagel','~60 g / ~50 g'] ]},
-    { name:'🥣 Mid-morning', macro:'~180 kcal · 17 g P', rows:[
-      ['Greek yogurt, plain low-fat','150 g'],
-      ['Guava (or 1 small apple / orange)','100 g'] ]},
-    { name:'🍛 Lunch', macro:'~535 kcal · 36 g P', rows:[
-      ['Rice, cooked','120 g'],
-      ['Dal, cooked (lemon on top)','100 g'],
-      ['Chicken curry — breast, weighed raw','100 g · 5 g oil'],
-      ['Sabzi (any veg)','150 g · 5 g oil'],
-      ['Cucumber / onion salad','any'] ]},
-    { name:'☕ Evening', macro:'~110 kcal · 6 g P', rows:[
-      ['Roasted chana','30 g'],
-      ['Black tea / coffee — 1 hr+ after lunch','—'] ]},
-    { name:'🍗 Dinner', macro:'~395 kcal · 37 g P', rows:[
-      ['Chicken curry (breast, raw) — or shrimp curry 2–3×/week','120 g / 150 g · 5 g oil'],
-      ['Palak or other veg sabzi','150 g · 5 g oil'],
-      ['Phulka','1 (40 g atta)'] ]}
-  ],
-  total:'≈ 1,600 kcal · ~120 g protein · ~47 g fat',
-  swaps:[
-    ['Chicken breast (raw)','100 g = 120 kcal · 23 g P'],
-    ['Shrimp (raw)','100 g = 85 kcal · 20 g P'],
-    ['Whole egg','1 large = 70 kcal · 6 g P'],
-    ['Egg white','1 = 17 kcal · 3.5 g P'],
-    ['Greek yogurt, low-fat','100 g = ~75 kcal · 10 g P'],
-    ['Whole-wheat bread','1 slice (~30 g) = ~75 kcal — check the label'],
-    ['Plain bagel','½ (~50 g) = ~135 kcal · a whole one is ~270'],
-    ['Rice, cooked','100 g = 130 kcal'],
-    ['Phulka','30 g atta = ~100 kcal'],
-    ['Oil / ghee','1 tsp (5 g) = 45 kcal']
-  ],
-  tips:[
-    '⚖️ Weigh the oil every time — 1 tbsp is ~120 kcal and it is the biggest hidden calorie in home cooking.',
-    '🍗 Protein at every meal. Chicken, eggs and shrimp are the main sources; Greek yogurt fills the gap.',
-    '🩸 Iron: have lemon, tomato or guava with dal, palak and chana. Keep tea/coffee at least 1 hour away from meals — it blocks iron absorption.',
-    '🥒 Still hungry? Add more veg, salad or cucumber first — big volume, few calories.',
-    '🚫 No nuts, no milk, no shakes in this plan. Yogurt and curd are fine.',
-    '📆 Weekends: same targets. One flexible meal is fine — just log how it went.'
-  ]
-};
-
-let ciDraft = { protein:null, energy:null, period:false };
-
-function todayStr(){ return new Date().toLocaleDateString('en-GB'); }
-
-function buildDiet(keep){
-  // keep = typed values to preserve when only a toggle changed
-  const el = document.getElementById('diet-body');
-  if(!el) return;
-  const today = dailyLog.find(d => d.date === todayStr());
-  if(!keep){
-    ciDraft = today ? { protein:today.protein, energy:today.energy, period:!!today.period }
-                    : { protein:null, energy:null, period:false };
-  }
-  const stepT = miniStepTarget();
-  const todayBw = bwLog.find(b => b.date === todayStr());
-  const seg = (field, val, label) =>
-    `<button class="seg-btn ${ciDraft[field]===val?'on':''}" onclick="setCi('${field}',${JSON.stringify(val)})">${label}</button>`;
-
-  let h = `<div class="log-hdr">
-      <div class="log-title">Diet 🥗</div>
-      <div class="log-sub">1,600 kcal · weigh food in grams · today's steps: ${stepT.toLocaleString()}</div>
-    </div>
-
-    <div class="sec-title">Today's check-in</div>
-    <div class="bw-card">
-      <div class="chk-row"><div class="chk-lbl">Steps</div>
-        <input class="bw-input" id="ci-steps" type="number" inputmode="numeric" placeholder="target ${stepT.toLocaleString()}" value="${today&&today.steps!=null?today.steps:''}"></div>
-      <div class="chk-row"><div class="chk-lbl">Weight (lbs)</div>
-        <input class="bw-input" id="ci-bw" type="number" inputmode="decimal" placeholder="optional · morning, fasted" value="${todayBw?todayBw.weight:''}"></div>
-      <div class="chk-row"><div class="chk-lbl">Protein hit?</div>
-        <div class="seg">${seg('protein',true,'Yes ✓')}${seg('protein',false,'No')}</div></div>
-      <div class="chk-row"><div class="chk-lbl">Energy</div>
-        <div class="seg">${[1,2,3,4,5].map(n=>seg('energy',n,String(n))).join('')}</div></div>
-      <div class="chk-row"><div class="chk-lbl">Period day</div>
-        <div class="seg">${seg('period',true,'Yes')}${seg('period',false,'No')}</div></div>
-      <div class="chk-row"><div class="chk-lbl">Notes</div>
-        <input class="bw-input" id="ci-note" type="text" placeholder="sleep, hunger, wrist, anything" value="${today&&today.note?today.note.replace(/"/g,'&quot;'):''}"></div>
-      <button class="bw-add" style="width:100%;padding:13px;" onclick="saveCheckin()">${today?'Update':'Save'} today's check-in</button>
-    </div>
-
-    <div class="sec-title">Daily targets</div>
-    <div class="diet-chips">${MINI_DIET.targets.map(t=>`<div class="diet-chip"><div class="diet-chip-n">${t.n}</div><div class="diet-chip-l">${t.l}</div></div>`).join('')}</div>
-
-    <div class="sec-title">Sample day</div>
-    ${MINI_DIET.meals.map(m=>`<div class="meal-card">
-      <div class="meal-hdr"><div class="meal-name">${m.name}</div><div class="meal-macro">${m.macro}</div></div>
-      ${m.rows.map(r=>`<div class="meal-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
-    </div>`).join('')}
-    <div class="cardio-note" style="margin-top:0;margin-bottom:14px;"><b>Day total</b>${MINI_DIET.total}</div>
-
-    <div class="sec-title">Swaps · per portion</div>
-    <div class="meal-card">${MINI_DIET.swaps.map(r=>`<div class="meal-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
-
-    <div class="sec-title">Rules that matter</div>
-    <div class="tip-list">${MINI_DIET.tips.map(t=>`<div>${t}</div>`).join('')}</div>`;
-
-  const recent = [...dailyLog].sort((a,b)=>parseEntryDate(b.date)-parseEntryDate(a.date)).slice(0,7);
-  if(recent.length){
-    h += `<div class="sec-title">Last 7 check-ins</div><div class="bw-card" style="padding:4px 16px;">` +
-      recent.map(d=>`<div class="ci-row"><span>${d.date}</span><span>${ciSummary(d)}</span></div>`).join('') + `</div>`;
-  }
-  h += `<div class="safe-bottom"></div>`;
-  el.innerHTML = h;
-}
-
-function setCi(field, val){
-  const keep = { steps:document.getElementById('ci-steps').value, bw:document.getElementById('ci-bw').value, note:document.getElementById('ci-note').value };
-  ciDraft[field] = val;
-  const y = document.getElementById('diet-body').scrollTop;
-  buildDiet(keep);
-  document.getElementById('ci-steps').value = keep.steps;
-  document.getElementById('ci-bw').value = keep.bw;
-  document.getElementById('ci-note').value = keep.note;
-  document.getElementById('diet-body').scrollTop = y;
-}
-
-function ciSummary(d){
-  const parts = [];
-  if(d.steps!=null) parts.push(`${Number(d.steps).toLocaleString()} steps`);
-  if(d.protein!=null) parts.push(d.protein ? 'protein ✓' : 'protein ✗');
-  if(d.energy) parts.push(`energy ${d.energy}/5`);
-  if(d.period) parts.push('period');
-  return parts.join(' · ') || '—';
-}
-
-function saveCheckin(){
-  const stepsRaw = document.getElementById('ci-steps').value.trim();
-  const bwRaw = document.getElementById('ci-bw').value.trim();
-  const note = document.getElementById('ci-note').value.trim();
-  const steps = stepsRaw === '' ? null : parseInt(stepsRaw, 10);
-  if(steps !== null && (isNaN(steps) || steps < 0 || steps > 100000)){ showToast('Enter a valid step count'); return; }
-  if(bwRaw !== ''){
-    const v = parseFloat(bwRaw);
-    if(isNaN(v) || v < 50 || v > 500){ showToast('Enter a valid weight (lbs)'); return; }
-    bwLog = bwLog.filter(b => b.date !== todayStr());
-    bwLog.push({ date:todayStr(), weight:v });
-    bwLog.sort((a,b)=>parseEntryDate(a.date)-parseEntryDate(b.date));
-    localStorage.setItem(PROF.bwKey, JSON.stringify(bwLog));
-  }
-  const entry = { date:todayStr(), steps, protein:ciDraft.protein, energy:ciDraft.energy, period:!!ciDraft.period, note };
-  dailyLog = dailyLog.filter(d => d.date !== entry.date);
-  dailyLog.push(entry);
-  localStorage.setItem(PROF.dailyKey, JSON.stringify(dailyLog));
-  showToast('Check-in saved ✓');
-  buildDiet();
-}
-
-// Export block: check-ins from the Monday of the earliest exported session to today
-function miniCheckinExport(sortedSessions){
-  if(!dailyLog.length) return '';
-  let from = mondayOf(new Date());
-  if(sortedSessions.length) from = mondayOf(parseEntryDate(sortedSessions[0].date));
-  const rows = dailyLog.filter(d => parseEntryDate(d.date) >= from)
-                       .sort((a,b)=>parseEntryDate(a.date)-parseEntryDate(b.date));
-  if(!rows.length) return '';
-  let t = '-------------------------------------\nDAILY CHECK-INS (steps · protein · energy · period · notes)\n-------------------------------------\n\n';
-  rows.forEach(d => {
-    t += `${d.date}  ${d.steps!=null?d.steps+' steps':'— steps'} · protein ${d.protein==null?'—':(d.protein?'✓':'✗')} · energy ${d.energy||'—'}/5${d.period?' · period':''}${d.note?' · '+d.note:''}\n`;
-  });
-  const st = rows.filter(d=>d.steps!=null);
-  const avgSteps = st.length ? Math.round(st.reduce((a,d)=>a+d.steps,0)/st.length) : null;
-  const pHit = rows.filter(d=>d.protein===true).length;
-  t += `\nDays logged: ${rows.length} · Avg steps: ${avgSteps!=null?avgSteps.toLocaleString():'—'} (target ${miniStepTarget().toLocaleString()}) · Protein hit: ${pHit}/${rows.length}\n\n`;
-  return t;
-}
-
-// ═══════════════════════════════════════════════
 // NAVIGATION
 // ═══════════════════════════════════════════════
 function switchNav(tab){
@@ -1990,7 +1459,6 @@ function switchNav(tab){
   if(tab==='home'){ buildBanner(); buildWeek(); buildCards(); switchScreen('home'); }
   if(tab==='log'){ buildLog(); switchScreen('log'); }
   if(tab==='progress'){ buildProgress(); switchScreen('progress'); }
-  if(tab==='diet'){ buildDiet(); switchScreen('diet'); }
 }
 function switchScreen(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -2014,7 +1482,7 @@ function showToast(msg){
 // SERVICE WORKER
 // ═══════════════════════════════════════════════
 if('serviceWorker' in navigator){
-  const sw=`const CACHE='ravi-lifts-v22';
+  const sw=`const CACHE='ravi-lifts-v21';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{
@@ -2039,16 +1507,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // INIT
-applyProfileChrome();
-if(!ACTIVE_PROFILE){
-  // New phone: ask who's training before showing anything
-  document.querySelector('.nav-bar').style.display='none';
-  switchScreen('picker');
-} else {
-  buildBanner();
-  buildWeek();
-  buildCards();
-}
+buildBanner();
+buildWeek();
+buildCards();
 </script>
 </body>
 </html>
